@@ -1,0 +1,10 @@
+{
+  "name": "Excel Book",
+  "kind": "Learning book",
+  "text": "A 36-day Excel program with a page for each day and worked examples.",
+  "tags": [
+    "Excel",
+    "Learning"
+  ],
+  "portfolio": false
+}

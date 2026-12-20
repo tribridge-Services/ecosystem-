@@ -1,0 +1,59 @@
+// tribridgeSignIn.ts
+// "Continue with TriBridge" for React Native and Expo. No extra packages needed.
+import { Linking } from 'react-native';
+import { supabase } from './supabase'; // CHANGE THIS to the file where your app creates its Supabase client
+
+// CHANGE THIS to your app's own link scheme (the "scheme" in app.json), for example axon://auth/callback
+// The same text must be added in Supabase: Authentication > URL Configuration > Redirect URLs.
+const REDIRECT = 'YOUR-SCHEME://auth/callback';
+const PROVIDER = 'custom:__PROVIDER__';
+
+type Result = { ok: boolean; message?: string };
+
+// 1. Call this from your "Continue with TriBridge" button.
+export async function signInWithTriBridge(): Promise<Result> {
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: PROVIDER as any,
+    options: { redirectTo: REDIRECT, skipBrowserRedirect: true },
+  });
+  if (error || !data?.url) return { ok: false, message: error?.message || 'Could not start sign-in.' };
+  await Linking.openURL(data.url);
+  return { ok: true };
+}
+
+const part = (s: string, key: string) => {
+  const m = s.match(new RegExp('[?&#]' + key + '=([^&#]+)'));
+  return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+};
+
+async function finish(url: string | null): Promise<Result | null> {
+  if (!url || !url.startsWith(REDIRECT)) return null;
+  const err = part(url, 'error_description') || part(url, 'error');
+  if (err) return { ok: false, message: err };
+  const code = part(url, 'code');
+  if (code) {
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    return error ? { ok: false, message: error.message } : { ok: true };
+  }
+  const access_token = part(url, 'access_token');
+  const refresh_token = part(url, 'refresh_token');
+  if (access_token && refresh_token) {
+    const { error } = await supabase.auth.setSession({ access_token, refresh_token });
+    return error ? { ok: false, message: error.message } : { ok: true };
+  }
+  return { ok: false, message: 'Sign-in did not finish.' };
+}
+
+// 2. Call this once when the app starts (for example in App.tsx inside useEffect).
+// It returns a function that stops listening.
+export function listenForTriBridgeSignIn(onDone: (r: Result) => void): () => void {
+  const sub = Linking.addEventListener('url', async ({ url }) => {
+    const r = await finish(url);
+    if (r) onDone(r);
+  });
+  Linking.getInitialURL().then(async (url) => {
+    const r = await finish(url);
+    if (r) onDone(r);
+  });
+  return () => sub.remove();
+}

@@ -1,0 +1,16 @@
+<script src="__BASE__/tribridge-ecosystem.js" defer></script>
+<tribridge-signin-button></tribridge-signin-button>
+<script>
+  // "supabase" is the client your app already creates with createClient(...)
+  document.addEventListener('DOMContentLoaded', function () {
+    document
+      .querySelector('tribridge-signin-button')
+      .addEventListener('tribridge-signin', async function () {
+        var res = await supabase.auth.signInWithOAuth({
+          provider: 'custom:__PROVIDER__',
+          options: { redirectTo: window.location.origin + window.location.pathname },
+        });
+        if (res.error) alert(res.error.message);
+      });
+  });
+</script>

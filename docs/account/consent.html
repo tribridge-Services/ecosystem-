@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Allow access - TriBridge</title><meta name="color-scheme" content="light dark"><meta name="robots" content="noindex">
+<link rel="icon" href="../brand/tribridge-mark.png"><link rel="stylesheet" href="style.css"></head>
+<body><div class="w">
+<a class="brand" href="../"><img src="../brand/tribridge-mark.png" alt=""><div><b>TriBridge</b><span>One account for every TriBridge app</span></div></a>
+<section id="load" class="card"><p class="lead" style="margin:0">Checking your sign-in request...</p></section>
+<section id="err" hidden class="card"><h2 id="err-t">This page opens from an app</h2><p class="lead" id="err-m" style="margin:0">Go back to the app and tap Continue with TriBridge.</p></section>
+<section id="ask" hidden>
+  <h1 id="h">Allow access?</h1><p class="lead" id="who"></p>
+  <div class="card"><b>This app will be able to:</b><ul class="scopes" id="scopes"></ul>
+    <div class="row2"><button class="btn ghost" id="deny" type="button">Deny</button><button class="btn" id="ok" type="button">Allow</button></div>
+    <p class="msg" id="msg" hidden></p></div>
+  <p class="fine">Signed in as <b id="me"></b>. <button class="link" id="switch" type="button" style="padding:0">Not you?</button></p>
+</section>
+</div>
+<script src="../config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="consent.js"></script>
+</body></html>

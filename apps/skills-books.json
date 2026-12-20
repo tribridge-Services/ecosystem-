@@ -1,0 +1,10 @@
+{
+  "name": "Skills Books",
+  "kind": "Learning books",
+  "text": "A 365-day skills plan with books for tools such as Word, with notes and shortcuts.",
+  "tags": [
+    "Skills",
+    "Learning"
+  ],
+  "portfolio": false
+}

@@ -1,0 +1,12 @@
+{
+  "name": "APKdrop",
+  "kind": "Website",
+  "text": "A website where you drop an APK file and instantly get a download link and a QR code, with the version, size and upload date of every file. Links last until you delete them.",
+  "link": "https://apkdrop-co.onrender.com",
+  "cta": "Visit website",
+  "tags": [
+    "Website",
+    "APK sharing",
+    "QR codes"
+  ]
+}

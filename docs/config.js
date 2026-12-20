@@ -1,0 +1,1 @@
+window.TRIBRIDGE = {"brand":"TriBridge","base":"https://tribridge-services.github.io/ecosystem-","hub":"https://tribridge-services.github.io/ecosystem-/","account":"https://tribridge-services.github.io/ecosystem-/account/","apps":"https://tribridge-services.github.io/ecosystem-/apps.json","supabaseUrl":"","supabaseKey":"","providerId":"tribridge"};

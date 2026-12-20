@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TriBridge account</title><meta name="color-scheme" content="light dark"><meta name="robots" content="noindex">
+<link rel="icon" href="../brand/tribridge-mark.png"><link rel="stylesheet" href="style.css"></head>
+<body><div class="w">
+<a class="brand" href="../"><img src="../brand/tribridge-mark.png" alt=""><div><b>TriBridge</b><span>One account for every TriBridge app</span></div></a>
+
+<section id="off" hidden class="card"><h2>TriBridge ID is not connected yet</h2><p class="lead" style="margin:0">Add your Supabase address and publishable key to config/site.json in the ecosystem repo, then run the Ecosystem workflow once.</p></section>
+
+<section id="out" hidden>
+  <h1 id="t-out">Welcome</h1><p class="lead" id="lead-out">Sign in, or create one account for all TriBridge apps.</p>
+  <div class="card">
+    <div class="tabs" role="tablist"><button id="tab-in" role="tab" aria-selected="true" type="button">Sign in</button><button id="tab-up" role="tab" aria-selected="false" type="button">Create account</button></div>
+    <form id="f-in" novalidate>
+      <label for="in-email">Email</label><input id="in-email" type="email" autocomplete="email" inputmode="email" required>
+      <label for="in-pass">Password</label><input id="in-pass" type="password" autocomplete="current-password" required>
+      <button class="btn" type="submit">Sign in</button>
+      <button class="link" id="forgot" type="button">Forgot your password?</button>
+    </form>
+    <form id="f-up" hidden novalidate>
+      <label for="up-name">Your name</label><input id="up-name" type="text" autocomplete="name" required>
+      <label for="up-email">Email</label><input id="up-email" type="email" autocomplete="email" inputmode="email" required>
+      <label for="up-pass">Password (at least 8 characters)</label><input id="up-pass" type="password" autocomplete="new-password" minlength="8" required>
+      <button class="btn" type="submit">Create account</button>
+    </form>
+    <form id="f-forgot" hidden novalidate>
+      <label for="fg-email">Email</label><input id="fg-email" type="email" autocomplete="email" inputmode="email" required>
+      <button class="btn" type="submit">Send reset link</button>
+      <button class="link" id="back" type="button">Back to sign in</button>
+    </form>
+    <p class="msg" id="msg-out" hidden></p>
+  </div>
+</section>
+
+<section id="reset" hidden>
+  <h1>Choose a new password</h1><p class="lead">Use at least 8 characters.</p>
+  <div class="card"><form id="f-reset" novalidate><label for="rs-pass">New password</label><input id="rs-pass" type="password" autocomplete="new-password" minlength="8" required><button class="btn" type="submit">Save password</button></form><p class="msg" id="msg-reset" hidden></p></div>
+</section>
+
+<section id="in" hidden>
+  <h1>Your TriBridge account</h1>
+  <div class="card"><div class="who"><div class="av" id="av"></div><div><b id="who-name"></b><span id="who-email"></span></div></div>
+    <form id="f-name" novalidate><label for="nm">Display name</label><input id="nm" type="text" autocomplete="name"><button class="btn ghost" type="submit">Save name</button></form>
+    <p class="msg" id="msg-in" hidden></p></div>
+  <div class="card" id="apps-card" hidden><h2>Apps connected to your account</h2><ul class="apps" id="apps"></ul><p class="fine" id="apps-empty" hidden>No apps yet. They appear here after you use Continue with TriBridge.</p></div>
+  <a class="btn ghost" href="../">See all TriBridge apps</a>
+  <button class="btn ghost" id="signout" type="button">Sign out</button>
+</section>
+<p class="fine">Your password is stored by Supabase, never by the apps you sign in to.</p>
+</div>
+<script src="../config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="account.js"></script>
+</body></html>

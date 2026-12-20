@@ -1,0 +1,10 @@
+{
+  "name": "Melomaniac",
+  "kind": "Music streaming app",
+  "text": "A music streaming app, currently in development.",
+  "status": "In development",
+  "date": "2026-11-06",
+  "tags": [
+    "Streaming"
+  ]
+}

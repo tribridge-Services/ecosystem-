@@ -1,0 +1,12 @@
+{
+  "name": "SECUREX",
+  "kind": "Secure file sharing",
+  "text": "An Android app and website for sharing files you stay in control of: files are encrypted on the device, you can see how many times they were viewed and you can revoke access.",
+  "date": "2026-12-08",
+  "tags": [
+    "Android",
+    "Website",
+    "Encryption"
+  ],
+  "portfolio": false
+}

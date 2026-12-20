@@ -1,0 +1,69 @@
+name: Add a project to the TriBridge ecosystem
+description: Fill this in and the hub, the portfolio and the "More from TriBridge" panels update by themselves.
+title: "[New project] "
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: FitPilot
+    validations:
+      required: true
+  - type: input
+    id: kind
+    attributes:
+      label: What kind of project is it
+      description: Two or three words.
+      placeholder: Android app
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: Description
+      description: One or two sentences about what it does.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: Where people open or download it. Must start with https://. Leave empty if there is none yet.
+  - type: input
+    id: cta
+    attributes:
+      label: Button text
+      description: For example Download APK or Visit website.
+      placeholder: Open
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      description: Up to six, separated by commas.
+      placeholder: Android, Fitness
+  - type: input
+    id: date
+    attributes:
+      label: Milestone date
+      description: Format 2026-12-31. Leave empty to use today.
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      options:
+        - Released
+        - In development
+        - Beta
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it should appear
+      options:
+        - Everywhere (hub, apps and portfolio)
+        - Hub and apps only
+        - Nowhere yet (draft)
+  - type: textarea
+    id: icon
+    attributes:
+      label: Icon
+      description: Optional. Drag a square picture here. Without one, a letter icon is made for you.

@@ -1,0 +1,11 @@
+{
+  "name": "TwinFinder",
+  "kind": "Web app",
+  "text": "A fan project that matches you with your Spotify Wrapped audio twin. Contacts are only shown when you both match.",
+  "date": "2026-12-03",
+  "tags": [
+    "Web app",
+    "Fan project"
+  ],
+  "portfolio": false
+}

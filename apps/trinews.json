@@ -1,0 +1,11 @@
+{
+  "name": "Trinews",
+  "kind": "News review tool",
+  "text": "A review queue where news stories are checked and edited before they are posted.",
+  "date": "2026-11-14",
+  "tags": [
+    "Internal tool"
+  ],
+  "listed": false,
+  "portfolio": false
+}

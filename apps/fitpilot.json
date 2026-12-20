@@ -1,0 +1,12 @@
+{
+  "name": "FitPilot",
+  "kind": "Fitness coach app",
+  "text": "A personal fitness coach for Android. Home workouts only, a 12-week programme, a run tracker and a daily calorie limit worked out from your profile.",
+  "date": "2026-12-07",
+  "tags": [
+    "Android",
+    "Fitness",
+    "Home workouts"
+  ],
+  "portfolio": false
+}

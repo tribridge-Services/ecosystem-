@@ -1,0 +1,13 @@
+{
+  "name": "Ashraf Abdalla portfolio",
+  "kind": "Portfolio website",
+  "text": "My projects, skills and ways to contact me.",
+  "date": "2026-11-27",
+  "link": "https://ashrafabdalla.onrender.com",
+  "cta": "Visit website",
+  "tags": [
+    "Portfolio",
+    "Website"
+  ],
+  "portfolio": false
+}

@@ -1,0 +1,55 @@
+// TribridgeMore.tsx
+// "Get more from the TriBridge ecosystem" card for React Native and Expo. No extra packages needed.
+// Put <TribridgeMore current="your-slug" /> on a settings, profile or about screen.
+import React, { useEffect, useState } from 'react';
+import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+
+const BASE = '__BASE__';
+type App = { slug: string; name: string; kind: string; link: string; hub: string; icon: string };
+
+export default function TribridgeMore({ current, dark = true }: { current?: string; dark?: boolean }) {
+  const [apps, setApps] = useState<App[]>([]);
+  useEffect(() => {
+    let live = true;
+    fetch(BASE + '/apps.json')
+      .then((r) => r.json())
+      .then((d) => live && setApps((d.apps || []).filter((a: App) => a.slug !== current)))
+      .catch(() => {});
+    return () => { live = false; };
+  }, [current]);
+
+  const c = dark
+    ? { bg: '#1b2d2b', fg: '#eef3f1', mute: '#9db3b0', line: '#27403e', accent: '#5fb3ae', accentFg: '#0d1a19' }
+    : { bg: '#ffffff', fg: '#1c2b2a', mute: '#55696a', line: '#e5dfd2', accent: '#2f7f7b', accentFg: '#ffffff' };
+  const open = (u: string) => Linking.openURL(u).catch(() => {});
+
+  return (
+    <View style={[s.card, { backgroundColor: c.bg, borderColor: c.line }]}>
+      <Text style={[s.title, { color: c.fg }]}>Get more from the TriBridge ecosystem</Text>
+      <Text style={[s.sub, { color: c.mute }]}>One account works across our apps and tools.</Text>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.row}>
+        {apps.slice(0, 10).map((a) => (
+          <Pressable key={a.slug} onPress={() => open(a.link || a.hub)} style={s.app} accessibilityRole="link" accessibilityLabel={a.name}>
+            <Image source={{ uri: a.icon }} style={s.icon} />
+            <Text numberOfLines={1} style={[s.name, { color: c.fg }]}>{a.name}</Text>
+          </Pressable>
+        ))}
+      </ScrollView>
+      <Pressable onPress={() => open(BASE + '/')} style={[s.btn, { backgroundColor: c.accent }]} accessibilityRole="button">
+        <Text style={[s.btnText, { color: c.accentFg }]}>Know more</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+const s = StyleSheet.create({
+  card: { borderWidth: 1, borderRadius: 18, padding: 16, gap: 10 },
+  title: { fontSize: 17, fontWeight: '700' },
+  sub: { fontSize: 14 },
+  row: { gap: 14, paddingVertical: 4 },
+  app: { width: 64, alignItems: 'center', gap: 4 },
+  icon: { width: 48, height: 48, borderRadius: 12 },
+  name: { fontSize: 11 },
+  btn: { alignSelf: 'flex-start', minHeight: 44, paddingHorizontal: 20, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
+  btnText: { fontWeight: '600', fontSize: 15 },
+});

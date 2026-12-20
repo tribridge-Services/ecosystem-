@@ -1,0 +1,10 @@
+{
+  "name": "ScreenCast",
+  "kind": "Screen mirroring app",
+  "text": "Show your phone in any browser. Like Google Cast, but manual: it works over USB tethering, a Wi-Fi hotspot or Bluetooth, so you do not need the same Wi-Fi network.",
+  "tags": [
+    "Screen mirroring",
+    "USB tethering",
+    "Android"
+  ]
+}

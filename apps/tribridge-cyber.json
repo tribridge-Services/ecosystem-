@@ -1,0 +1,14 @@
+{
+  "name": "TriBridge Cyber",
+  "kind": "Android app",
+  "text": "An Android app that guides Form 4 leavers step by step after KCSE: National ID, eCitizen, KRA PIN, SHA, KUCCPS, HEF and cluster points, all online.",
+  "status": "v1.0",
+  "date": "2026-11-20",
+  "link": "https://xqivnmxdxkhgctpatbea.supabase.co/storage/v1/object/public/apks/f9ef5745-f443-420f-9f7e-fe65f302e2be/app-debug.apk?download=app-debug.apk",
+  "cta": "Download APK",
+  "tags": [
+    "Android app",
+    "KCSE leavers",
+    "Step-by-step guide"
+  ]
+}

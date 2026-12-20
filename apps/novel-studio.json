@@ -1,0 +1,13 @@
+{
+  "name": "Novel Studio",
+  "kind": "Novel writing app",
+  "text": "A novel composing app with chapters, voice recording, writing prompts, daily word goals, export and cloud backup. Works offline and installs on Android.",
+  "date": "2026-11-02",
+  "link": "https://xqivnmxdxkhgctpatbea.supabase.co/storage/v1/object/public/apks/bdf69e8f-4fd3-479b-bef9-07fc80b4991c/NovelStudio-by-ashraf.apk?download=NovelStudio-by-ashraf.apk",
+  "cta": "Download APK",
+  "tags": [
+    "Offline-first PWA",
+    "Android",
+    "Cloud backup"
+  ]
+}

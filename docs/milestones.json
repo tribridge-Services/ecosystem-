@@ -1,0 +1,115 @@
+{
+ "generated": "2026-12-20T10:59:12.757Z",
+ "milestones": [
+  {
+   "date": "2026-12-08",
+   "slug": "securex",
+   "title": "SECUREX",
+   "kind": "Secure file sharing",
+   "text": "An Android app and website for sharing files you stay in control of: files are encrypted on the device, you can see how many times they were viewed and you can revoke access.",
+   "icon": "https://tribridge-services.github.io/ecosystem-/icons/securex.svg",
+   "link": "https://tribridge-services.github.io/ecosystem-/#securex",
+   "portfolio": false
+  },
+  {
+   "date": "2026-12-07",
+   "slug": "fitpilot",
+   "title": "FitPilot",
+   "kind": "Fitness coach app",
+   "text": "A personal fitness coach for Android. Home workouts only, a 12-week programme, a run tracker and a daily calorie limit worked out from your profile.",
+   "icon": "https://tribridge-services.github.io/ecosystem-/icons/fitpilot.png",
+   "link": "https://tribridge-services.github.io/ecosystem-/#fitpilot",
+   "portfolio": false
+  },
+  {
+   "date": "2026-12-03",
+   "slug": "twinfinder",
+   "title": "TwinFinder",
+   "kind": "Web app",
+   "text": "A fan project that matches you with your Spotify Wrapped audio twin. Contacts are only shown when you both match.",
+   "icon": "https://tribridge-services.github.io/ecosystem-/icons/twinfinder.svg",
+   "link": "https://tribridge-services.github.io/ecosystem-/#twinfinder",
+   "portfolio": false
+  },
+  {
+   "date": "2026-11-27",
+   "slug": "portfolio",
+   "title": "Ashraf Abdalla portfolio",
+   "kind": "Portfolio website",
+   "text": "My projects, skills and ways to contact me.",
+   "icon": "https://tribridge-services.github.io/ecosystem-/icons/portfolio.svg",
+   "link": "https://ashrafabdalla.onrender.com",
+   "portfolio": false
+  },
+  {
+   "date": "2026-11-20",
+   "slug": "tribridge-cyber",
+   "title": "TriBridge Cyber",
+   "kind": "Android app",
+   "text": "An Android app that guides Form 4 leavers step by step after KCSE: National ID, eCitizen, KRA PIN, SHA, KUCCPS, HEF and cluster points, all online.",
+   "icon": "https://tribridge-services.github.io/ecosystem-/icons/tribridge-cyber.svg",
+   "link": "https://xqivnmxdxkhgctpatbea.supabase.co/storage/v1/object/public/apks/f9ef5745-f443-420f-9f7e-fe65f302e2be/app-debug.apk?download=app-debug.apk",
+   "portfolio": true
+  },
+  {
+   "date": "2026-11-07",
+   "slug": "anchor",
+   "title": "Anchor",
+   "kind": "Calming app",
+   "text": "A calming app for intense moments. One tap grounds you when you feel overwhelmed, with a sound shield that softens the crowd, words to come back to and a private brain dump.",
+   "icon": "https://tribridge-services.github.io/ecosystem-/icons/anchor.svg",
+   "link": "https://tribridge-services.github.io/ecosystem-/#anchor",
+   "portfolio": true
+  },
+  {
+   "date": "2026-11-06",
+   "slug": "melomaniac",
+   "title": "Melomaniac",
+   "kind": "Music streaming app",
+   "text": "A music streaming app, currently in development.",
+   "icon": "https://tribridge-services.github.io/ecosystem-/icons/melomaniac.svg",
+   "link": "https://tribridge-services.github.io/ecosystem-/#melomaniac",
+   "portfolio": true
+  },
+  {
+   "date": "2026-11-02",
+   "slug": "novel-studio",
+   "title": "Novel Studio",
+   "kind": "Novel writing app",
+   "text": "A novel composing app with chapters, voice recording, writing prompts, daily word goals, export and cloud backup. Works offline and installs on Android.",
+   "icon": "https://tribridge-services.github.io/ecosystem-/icons/novel-studio.svg",
+   "link": "https://xqivnmxdxkhgctpatbea.supabase.co/storage/v1/object/public/apks/bdf69e8f-4fd3-479b-bef9-07fc80b4991c/NovelStudio-by-ashraf.apk?download=NovelStudio-by-ashraf.apk",
+   "portfolio": true
+  },
+  {
+   "date": "2026-10-28",
+   "slug": "tribridge-services",
+   "title": "TriBridge Services",
+   "kind": "Business website",
+   "text": "The multi-page website for my web building and French–English translation business, with service pages, request forms and a welcome screen.",
+   "icon": "https://tribridge-services.github.io/ecosystem-/icons/tribridge-services.png",
+   "link": "https://tribridge-services-ke.onrender.com",
+   "portfolio": true
+  },
+  {
+   "date": "2026-10-18",
+   "slug": "neon-vault",
+   "title": "Neon Vault",
+   "kind": "Developer tool",
+   "text": "An app for tracking developer projects. Add your apps, websites and portfolios, then search, sort and filter them and see which ones are online.",
+   "icon": "https://tribridge-services.github.io/ecosystem-/icons/neon-vault.svg",
+   "link": "https://tribridge-services.github.io/ecosystem-/#neon-vault",
+   "portfolio": true
+  },
+  {
+   "date": "2026-10-17",
+   "slug": "framelocal",
+   "title": "FrameLocal",
+   "kind": "Social media app",
+   "text": "A social media app in the spirit of Instagram, Twitter and Facebook, where everything stays on your device. Create posts, scroll your feed and manage your profile.",
+   "icon": "https://tribridge-services.github.io/ecosystem-/icons/framelocal.svg",
+   "link": "https://tribridge-services.github.io/ecosystem-/#framelocal",
+   "portfolio": true
+  }
+ ]
+}
