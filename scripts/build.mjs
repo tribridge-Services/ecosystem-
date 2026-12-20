@@ -13,18 +13,23 @@ const fail = (m) => errors.push(m);
 let site = {};
 try { site = JSON.parse(rd('config/site.json')); } catch (e) { fail('config/site.json is missing or is not valid JSON: ' + e.message); }
 const brand = String(site.brand || 'TriBridge').slice(0, 40);
-const supabaseUrl = String(site.supabaseUrl || '').trim().replace(/\/+$/, '');
-const supabaseKey = String(site.supabaseKey || '').trim();
+// The Supabase address and publishable key come from GitHub secrets first, then from config/site.json.
+const envUrl = String(process.env.TRIBRIDGE_SUPABASE_URL || '').trim();
+const envKey = String(process.env.TRIBRIDGE_SUPABASE_KEY || '').trim();
+const supabaseUrl = (envUrl || String(site.supabaseUrl || '')).trim().replace(/\/+$/, '');
+const supabaseKey = (envKey || String(site.supabaseKey || '')).trim();
+const urlFrom = envUrl ? 'The secret TRIBRIDGE_SUPABASE_URL' : 'config/site.json: supabaseUrl';
+const keyFrom = envKey ? 'The secret TRIBRIDGE_SUPABASE_KEY' : 'config/site.json: supabaseKey';
 const providerId = String(site.providerId || 'tribridge').trim();
 const portfolioUrl = String(site.portfolioUrl || '').trim();
 
-if (supabaseUrl && !/^https:\/\/[a-z0-9.-]+$/i.test(supabaseUrl)) fail('config/site.json: supabaseUrl must look like https://abcdefghijklmnopqrst.supabase.co');
+if (supabaseUrl && !/^https:\/\/[a-z0-9.-]+$/i.test(supabaseUrl)) fail(urlFrom + ' must look like https://abcdefghijklmnopqrst.supabase.co, with nothing after .supabase.co');
 if (supabaseKey) {
-  if (/^sb_secret_/i.test(supabaseKey)) fail('config/site.json: that is a SECRET key. Use the publishable key (starts with sb_publishable_). Rotate the secret key you pasted.');
+  if (/^sb_secret_/i.test(supabaseKey)) fail(keyFrom + ' holds a SECRET key. Use the publishable key (starts with sb_publishable_). Delete that secret and rotate the secret key you pasted in Supabase.');
   if (/^eyJ/.test(supabaseKey)) {
     try {
       const role = JSON.parse(Buffer.from(supabaseKey.split('.')[1], 'base64url').toString('utf8')).role;
-      if (role === 'service_role') fail('config/site.json: that is the service_role key. Never put it here. Use the anon or publishable key and rotate the one you pasted.');
+      if (role === 'service_role') fail(keyFrom + ' holds the service_role key. Never use it here. Use the anon or publishable key and rotate the one you pasted in Supabase.');
     } catch { /* not a JWT, ignore */ }
   }
 }
@@ -146,7 +151,7 @@ const blocks = [
   ['TriBridge ID, Supabase: Site URL', base, 1],
   ['TriBridge ID, Supabase: Authorization path', '/account/consent.html', 1],
   ['TriBridge ID, Supabase: Redirect URL to allow', base + '/**', 1],
-  ['Each app project, Supabase: Issuer URL', supabaseUrl ? supabaseUrl + '/auth/v1' : '(add supabaseUrl to config/site.json first)', 1],
+  ['Each app project, Supabase: Issuer URL', supabaseUrl ? supabaseUrl + '/auth/v1' : '(add the GitHub secret TRIBRIDGE_SUPABASE_URL first)', 1],
   ['Website or web app: add before </body>', `<script src="${base}/tribridge-ecosystem.js" defer></script>
 <tribridge-ecosystem mode="launcher" current="YOUR-SLUG"></tribridge-ecosystem>`],
   ['Website or web app: inline card instead of the floating button', `<tribridge-ecosystem mode="card" current="YOUR-SLUG"></tribridge-ecosystem>`],
@@ -173,4 +178,4 @@ function sel(){var r=document.createRange();r.selectNodeContents(document.getEle
 `;
 wr('docs/connect/index.html', connect);
 
-console.log(`Built ${listed.length} listed apps (${apps.length - listed.length} unlisted), ${milestones.length} milestones. Base: ${base}${supabaseUrl ? '' : '  (TriBridge ID not connected yet: add supabaseUrl and supabaseKey to config/site.json)'}`);
+console.log(`Built ${listed.length} listed apps (${apps.length - listed.length} unlisted), ${milestones.length} milestones. Base: ${base}${supabaseUrl ? '' : '  (TriBridge ID not connected yet: add the secrets TRIBRIDGE_SUPABASE_URL and TRIBRIDGE_SUPABASE_KEY)'}`);

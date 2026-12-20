@@ -6,7 +6,7 @@
   var fail = function (t, m) { $('err-t').textContent = t; $('err-m').textContent = m; only('err'); };
   var LABELS = { openid: 'Confirm that it is you', email: 'See your email address', profile: 'See your name and picture', phone: 'See your phone number' };
 
-  if (!C.supabaseUrl || !C.supabaseKey || !window.supabase) return fail('TriBridge ID is not connected', 'Add your Supabase address and publishable key to config/site.json, then run the Ecosystem workflow.');
+  if (!C.supabaseUrl || !C.supabaseKey || !window.supabase) return fail('TriBridge ID is not connected', 'Add the secrets TRIBRIDGE_SUPABASE_URL and TRIBRIDGE_SUPABASE_KEY in the ecosystem repo settings, then run the Ecosystem workflow.');
   var sb = window.supabase.createClient(C.supabaseUrl, C.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
   var id = new URLSearchParams(location.search).get('authorization_id');
   if (!id) return only('err');
