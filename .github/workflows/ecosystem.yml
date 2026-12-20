@@ -36,6 +36,9 @@ jobs:
 
       - name: Keep TriBridge ID awake
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          TRIBRIDGE_SUPABASE_URL: ${{ secrets.TRIBRIDGE_SUPABASE_URL }}
+          TRIBRIDGE_SUPABASE_KEY: ${{ secrets.TRIBRIDGE_SUPABASE_KEY }}
         run: node scripts/ping.mjs || true
 
       - name: Unpack kit.zip
@@ -57,6 +60,9 @@ jobs:
       - name: Build the site
         id: build
         if: github.event_name != 'schedule'
+        env:
+          TRIBRIDGE_SUPABASE_URL: ${{ secrets.TRIBRIDGE_SUPABASE_URL }}
+          TRIBRIDGE_SUPABASE_KEY: ${{ secrets.TRIBRIDGE_SUPABASE_KEY }}
         run: node scripts/build.mjs
 
       - name: Save changes
@@ -64,6 +70,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # These two hold your Supabase address. They are published to the site but never saved in the repo.
+          printf 'docs/config.js\ndocs/connect/\n' >> .git/info/exclude
+          git rm -r -q --cached --ignore-unmatch docs/config.js docs/connect
           git add -A
           if git diff --cached --quiet; then
             echo "Nothing to save."
@@ -102,6 +111,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.repository.default_branch }}
+      - name: Build the site with your TriBridge ID settings
+        env:
+          TRIBRIDGE_SUPABASE_URL: ${{ secrets.TRIBRIDGE_SUPABASE_URL }}
+          TRIBRIDGE_SUPABASE_KEY: ${{ secrets.TRIBRIDGE_SUPABASE_KEY }}
+        run: node scripts/build.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
