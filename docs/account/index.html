@@ -1,30 +1,31 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TriBridge account</title><meta name="color-scheme" content="light dark"><meta name="robots" content="noindex">
-<link rel="icon" href="../brand/tribridge-mark.png"><link rel="stylesheet" href="style.css"></head>
-<body><div class="w">
+<title>TriBridge account</title><meta name="color-scheme" content="dark"><meta name="robots" content="noindex">
+<link rel="icon" href="../brand/tribridge-mark.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="glass.css"></head>
+<body class="glass"><canvas id="scene" aria-hidden="true"></canvas><canvas id="fog" aria-hidden="true"></canvas><canvas id="drops" aria-hidden="true"></canvas>
+<div class="w">
 <a class="brand" href="../"><img src="../brand/tribridge-mark.png" alt=""><div><b>TriBridge</b><span>One account for every TriBridge app</span></div></a>
 
 <section id="off" hidden class="card"><h2>TriBridge ID is not connected yet</h2><p class="lead" style="margin:0">Add the two secrets TRIBRIDGE_SUPABASE_URL and TRIBRIDGE_SUPABASE_KEY in the ecosystem repo settings, then run the Ecosystem workflow once.</p></section>
 
 <section id="out" hidden>
-  <h1 id="t-out">Welcome</h1><p class="lead" id="lead-out">Sign in, or create one account for all TriBridge apps.</p>
+  <h1 id="t-out">Sign in</h1><p class="lead" id="lead-out">One account for all TriBridge apps.</p>
   <div class="card">
     <div class="tabs" role="tablist"><button id="tab-in" role="tab" aria-selected="true" type="button">Sign in</button><button id="tab-up" role="tab" aria-selected="false" type="button">Create account</button></div>
     <form id="f-in" novalidate>
-      <label for="in-email">Email</label><input id="in-email" type="email" autocomplete="email" inputmode="email" required>
-      <label for="in-pass">Password</label><input id="in-pass" type="password" autocomplete="current-password" required>
-      <button class="btn" type="submit">Sign in</button>
+      <label for="in-email">Email</label><input id="in-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+      <label for="in-pass">Password</label><input id="in-pass" type="password" autocomplete="current-password" placeholder="Your password" required>
+      <button class="btn" type="submit">Log in</button>
       <button class="link" id="forgot" type="button">Forgot your password?</button>
     </form>
     <form id="f-up" hidden novalidate>
-      <label for="up-name">Your name</label><input id="up-name" type="text" autocomplete="name" required>
-      <label for="up-email">Email</label><input id="up-email" type="email" autocomplete="email" inputmode="email" required>
-      <label for="up-pass">Password (at least 8 characters)</label><input id="up-pass" type="password" autocomplete="new-password" minlength="8" required>
+      <label for="up-name">Your name</label><input id="up-name" type="text" autocomplete="name" placeholder="What should we call you?" required>
+      <label for="up-email">Email</label><input id="up-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+      <label for="up-pass">Password (at least 8 characters)</label><input id="up-pass" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
       <button class="btn" type="submit">Create account</button>
     </form>
     <form id="f-forgot" hidden novalidate>
-      <label for="fg-email">Email</label><input id="fg-email" type="email" autocomplete="email" inputmode="email" required>
+      <label for="fg-email">Email</label><input id="fg-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
       <button class="btn" type="submit">Send reset link</button>
       <button class="link" id="back" type="button">Back to sign in</button>
     </form>
@@ -34,7 +35,7 @@
 
 <section id="reset" hidden>
   <h1>Choose a new password</h1><p class="lead">Use at least 8 characters.</p>
-  <div class="card"><form id="f-reset" novalidate><label for="rs-pass">New password</label><input id="rs-pass" type="password" autocomplete="new-password" minlength="8" required><button class="btn" type="submit">Save password</button></form><p class="msg" id="msg-reset" hidden></p></div>
+  <div class="card"><form id="f-reset" novalidate><label for="rs-pass">New password</label><input id="rs-pass" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required><button class="btn" type="submit">Save password</button></form><p class="msg" id="msg-reset" hidden></p></div>
 </section>
 
 <section id="in" hidden>
@@ -48,7 +49,9 @@
 </section>
 <p class="fine">Your password is stored by Supabase, never by the apps you sign in to.</p>
 </div>
+<button id="skip" class="skip" type="button" hidden>Clear the window</button>
 <script src="../config.js"></script>
+<script src="fog.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script src="account.js"></script>
 </body></html>

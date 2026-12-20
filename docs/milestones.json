@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T23:14:33.039Z",
+ "generated": "2026-12-20T23:16:31.202Z",
  "milestones": [
   {
    "date": "2026-12-08",
@@ -7,7 +7,7 @@
    "title": "SECUREX",
    "kind": "Secure file sharing",
    "text": "An Android app and website for sharing files you stay in control of: files are encrypted on the device, you can see how many times they were viewed and you can revoke access.",
-   "icon": "https://tribridge-services.github.io/ecosystem-/icons/securex.svg",
+   "icon": "https://tribridge-services.github.io/ecosystem-/icons/securex.png",
    "link": "https://tribridge-services.github.io/ecosystem-/#securex",
    "portfolio": false
   },
@@ -37,7 +37,7 @@
    "title": "Ashraf Abdalla portfolio",
    "kind": "Portfolio website",
    "text": "My projects, skills and ways to contact me.",
-   "icon": "https://tribridge-services.github.io/ecosystem-/icons/portfolio.svg",
+   "icon": "https://tribridge-services.github.io/ecosystem-/icons/portfolio.png",
    "link": "https://ashrafabdalla.onrender.com",
    "portfolio": false
   },
@@ -47,7 +47,7 @@
    "title": "TriBridge Cyber",
    "kind": "Android app",
    "text": "An Android app that guides Form 4 leavers step by step after KCSE: National ID, eCitizen, KRA PIN, SHA, KUCCPS, HEF and cluster points, all online.",
-   "icon": "https://tribridge-services.github.io/ecosystem-/icons/tribridge-cyber.svg",
+   "icon": "https://tribridge-services.github.io/ecosystem-/icons/tribridge-cyber.png",
    "link": "https://xqivnmxdxkhgctpatbea.supabase.co/storage/v1/object/public/apks/f9ef5745-f443-420f-9f7e-fe65f302e2be/app-debug.apk?download=app-debug.apk",
    "portfolio": true
   },
@@ -57,7 +57,7 @@
    "title": "Anchor",
    "kind": "Calming app",
    "text": "A calming app for intense moments. One tap grounds you when you feel overwhelmed, with a sound shield that softens the crowd, words to come back to and a private brain dump.",
-   "icon": "https://tribridge-services.github.io/ecosystem-/icons/anchor.svg",
+   "icon": "https://tribridge-services.github.io/ecosystem-/icons/anchor.png",
    "link": "https://tribridge-services.github.io/ecosystem-/#anchor",
    "portfolio": true
   },
@@ -67,7 +67,7 @@
    "title": "Melomaniac",
    "kind": "Music streaming app",
    "text": "A music streaming app, currently in development.",
-   "icon": "https://tribridge-services.github.io/ecosystem-/icons/melomaniac.svg",
+   "icon": "https://tribridge-services.github.io/ecosystem-/icons/melomaniac.png",
    "link": "https://tribridge-services.github.io/ecosystem-/#melomaniac",
    "portfolio": true
   },
@@ -77,7 +77,7 @@
    "title": "Novel Studio",
    "kind": "Novel writing app",
    "text": "A novel composing app with chapters, voice recording, writing prompts, daily word goals, export and cloud backup. Works offline and installs on Android.",
-   "icon": "https://tribridge-services.github.io/ecosystem-/icons/novel-studio.svg",
+   "icon": "https://tribridge-services.github.io/ecosystem-/icons/novel-studio.png",
    "link": "https://xqivnmxdxkhgctpatbea.supabase.co/storage/v1/object/public/apks/bdf69e8f-4fd3-479b-bef9-07fc80b4991c/NovelStudio-by-ashraf.apk?download=NovelStudio-by-ashraf.apk",
    "portfolio": true
   },
@@ -97,7 +97,7 @@
    "title": "Neon Vault",
    "kind": "Developer tool",
    "text": "An app for tracking developer projects. Add your apps, websites and portfolios, then search, sort and filter them and see which ones are online.",
-   "icon": "https://tribridge-services.github.io/ecosystem-/icons/neon-vault.svg",
+   "icon": "https://tribridge-services.github.io/ecosystem-/icons/neon-vault.png",
    "link": "https://tribridge-services.github.io/ecosystem-/#neon-vault",
    "portfolio": true
   },
@@ -107,7 +107,7 @@
    "title": "FrameLocal",
    "kind": "Social media app",
    "text": "A social media app in the spirit of Instagram, Twitter and Facebook, where everything stays on your device. Create posts, scroll your feed and manage your profile.",
-   "icon": "https://tribridge-services.github.io/ecosystem-/icons/framelocal.svg",
+   "icon": "https://tribridge-services.github.io/ecosystem-/icons/framelocal.png",
    "link": "https://tribridge-services.github.io/ecosystem-/#framelocal",
    "portfolio": true
   }

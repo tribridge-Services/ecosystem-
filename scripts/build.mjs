@@ -52,7 +52,7 @@ const str = (v, max) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max
 
 const files = fs.existsSync(path.join(root, 'apps')) ? fs.readdirSync(path.join(root, 'apps')).filter((f) => f.endsWith('.json')).sort() : [];
 const apps = [];
-const iconExts = ['svg', 'png', 'webp', 'jpg', 'jpeg'];
+const iconExts = ['png', 'webp', 'jpg', 'jpeg', 'svg']; // an uploaded picture wins over an svg
 fs.rmSync(path.join(root, 'docs/icons'), { recursive: true, force: true });
 fs.mkdirSync(path.join(root, 'docs/icons'), { recursive: true });
 
@@ -116,21 +116,35 @@ header.top{padding:20px 0 8px}.brandrow{display:flex;align-items:center;gap:12px
 .btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
 h1{font-size:clamp(28px,6vw,44px);line-height:1.1;margin:24px 0 8px}.lead{color:var(--mute);max-width:60ch;margin:0 0 16px}
 h2{font-size:20px;margin:36px 0 12px}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;scroll-margin-top:16px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.card[open]{border-color:var(--accent)}
 .card:target{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
-.ch{display:flex;gap:12px;align-items:center}.ch img{width:48px;height:48px;border-radius:12px;flex:none;object-fit:cover}
-.ch h3{margin:0;font-size:17px}.kind{color:var(--mute);font-size:13px}
-.card p{margin:0;color:var(--mute);font-size:14.5px}
+.card summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:48px minmax(0,1fr) 20px;column-gap:12px;row-gap:6px;align-items:center;padding:14px 14px 14px 16px;-webkit-tap-highlight-color:transparent}
+.card summary::-webkit-details-marker{display:none}
+.card summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:18px}
+.card .ico{width:48px;height:48px;border-radius:12px;object-fit:cover;grid-row:1}
+.card .ct{min-width:0}.card .ct b{display:block;font-size:17px;line-height:1.25}
+.kind{color:var(--mute);font-size:13px}
+.card .tz{grid-column:1 / -1;color:var(--mute);font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card[open] .tz{display:none}
+.chev{width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s;justify-self:center;margin-top:-4px}
+.card[open] .chev{transform:rotate(-135deg);margin-top:4px}
+.cbody{padding:2px 16px 16px;display:flex;flex-direction:column;gap:12px;animation:rise .22s ease}
+.cbody p{margin:0;color:var(--mute);font-size:15px;line-height:1.5}
 .tags{display:flex;flex-wrap:wrap;gap:6px}.tags span,.st{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
-.st{border-color:var(--gold);color:var(--gold)}
-.card .btn{align-self:flex-start;margin-top:auto;min-height:40px;font-size:14px}
+.st{border-color:var(--gold);color:var(--gold);align-self:flex-start}
+.cbody .btn{align-self:flex-start;min-height:40px;font-size:14px}
+.sech{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:36px 0 12px}.sech h2{margin:0}
+.btn.sm{min-height:36px;padding:0 14px;font-size:14px;cursor:pointer;font:inherit;font-size:14px;font-weight:600}
+@keyframes rise{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cbody{animation:none}.chev,.card{transition:none}}
 .tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line)}
 .tl li{position:relative;padding:0 0 18px 16px}.tl li::before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
 .tl time{font-size:13px;color:var(--gold);font-weight:600}.tl h3{margin:2px 0;font-size:16px}.tl h3 a{text-decoration:none}.tl p{margin:0;color:var(--mute);font-size:14.5px}
 footer{margin:40px 0 32px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
 `;
-const card = (a) => `<article class="card" id="${esc(a.slug)}"><div class="ch"><img src="icons/${esc(a.icon.split('/').pop())}" alt="" width="48" height="48" loading="lazy"><div><h3>${esc(a.name)}</h3><span class="kind">${esc(a.kind)}</span></div></div>${a.status ? `<span class="st" style="align-self:flex-start">${esc(a.status)}</span>` : ''}<p>${esc(a.text)}</p>${a.tags.length ? `<div class="tags">${a.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}${a.link ? `<a class="btn" href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.cta || 'Open')}</a>` : ''}</article>`;
+const card = (a) => `<details class="card" id="${esc(a.slug)}"><summary><img class="ico" src="icons/${esc(a.icon.split('/').pop())}" alt="" width="48" height="48"><span class="ct"><b>${esc(a.name)}</b><span class="kind">${esc(a.kind)}</span></span><span class="chev" aria-hidden="true"></span><span class="tz">${esc(a.text)}</span></summary><div class="cbody">${a.status ? `<span class="st">${esc(a.status)}</span>` : ''}<p>${esc(a.text)}</p>${a.tags.length ? `<div class="tags">${a.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}${a.link ? `<a class="btn" href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.cta || 'Open')}</a>` : ''}</div></details>`;
 const tl = milestones.map((m) => `<li><time datetime="${esc(m.date)}">${esc(month(m.date))}</time><h3><a href="#${esc(m.slug)}">${esc(m.title)}</a></h3><p>${esc(m.kind)}</p></li>`).join('');
 const hub = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(brand)} ecosystem</title>
@@ -138,9 +152,17 @@ const hub = `<!doctype html>
 <link rel="icon" href="brand/tribridge-mark.png"><style>${css}</style></head><body>
 <div class="w"><header class="top"><div class="brandrow"><a class="brand" href="./"><img src="brand/tribridge-mark.png" alt=""><div><b>${esc(brand)}</b><span>Nairobi, Kenya</span></div></a><a class="btn" href="account/">${esc(brand)} account</a></div></header>
 <main><h1>One account. Every ${esc(brand)} app.</h1><p class="lead">Apps, websites and tools by Ashraf Abdalla. Create a ${esc(brand)} account once and sign in with it wherever you see the button.</p>
-<h2>Apps and tools</h2><div class="grid">${listed.map(card).join('')}</div>
+<div class="sech"><h2>Apps and tools</h2><button class="btn ghost sm" id="all" type="button">Expand all</button></div><div class="grid">${listed.map(card).join('')}</div>
 ${milestones.length ? `<h2>Milestones</h2><ol class="tl">${tl}</ol>` : ''}</main>
-<footer>Built by Ashraf Abdalla, Nairobi, Kenya.${portfolioUrl && isHttps(portfolioUrl) ? ` <a href="${esc(portfolioUrl)}">Portfolio</a>` : ''}</footer></div></body></html>
+<footer>Built by Ashraf Abdalla, Nairobi, Kenya.${portfolioUrl && isHttps(portfolioUrl) ? ` <a href="${esc(portfolioUrl)}">Portfolio</a>` : ''}</footer></div><script>
+(function(){var cards=[].slice.call(document.querySelectorAll('details.card')),all=document.getElementById('all');
+function allOpen(){return cards.every(function(c){return c.open})}
+function sync(){all.textContent=allOpen()?'Collapse all':'Expand all'}
+all.addEventListener('click',function(){var o=allOpen();cards.forEach(function(c){c.open=!o});sync()});
+cards.forEach(function(c){c.addEventListener('toggle',sync)});
+function go(){var id=decodeURIComponent(location.hash.slice(1)),el=id&&document.getElementById(id);if(el&&el.tagName==='DETAILS'){el.open=true;setTimeout(function(){el.scrollIntoView({block:'center'})},60)}}
+addEventListener('hashchange',go);go();sync();})();
+</script></body></html>
 `;
 wr('docs/index.html', hub);
 

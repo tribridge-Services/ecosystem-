@@ -3,7 +3,8 @@
   var C = window.TRIBRIDGE || {};
   var $ = function (id) { return document.getElementById(id); };
   var show = function (id, on) { $(id).hidden = !on; };
-  var say = function (id, text, kind) { var n = $(id); n.textContent = text || ''; n.className = 'msg ' + (kind || ''); n.hidden = !text; };
+  var say = function (id, text, kind) { var n = $(id); n.textContent = text || ''; n.className = 'msg ' + (kind || ''); n.hidden = !text; if (text && window.TBFog) window.TBFog.clear(); };
+  var fog = function (on) { if (window.TBFog) { if (on) window.TBFog.start(); else window.TBFog.clear(true); } };
 
   if (!C.supabaseUrl || !C.supabaseKey || !window.supabase) { show('off', true); return; }
   var sb = window.supabase.createClient(C.supabaseUrl, C.supabaseKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
@@ -18,6 +19,8 @@
     var inn = which === 'in';
     show('f-in', inn); show('f-up', !inn); show('f-forgot', false);
     $('tab-in').setAttribute('aria-selected', inn); $('tab-up').setAttribute('aria-selected', !inn);
+    $('t-out').textContent = inn ? 'Sign in' : 'Create account';
+    $('lead-out').textContent = inn ? (nextUrl() ? 'Sign in to continue. One TriBridge account works across all our apps.' : 'One account for all TriBridge apps.') : 'One account works across every TriBridge app.';
     say('msg-out', '');
   }
   $('tab-in').onclick = function () { tab('in'); };
@@ -93,14 +96,15 @@
   }
   function route(session) {
     show('off', false);
-    if (!session) { show('out', true); show('in', false); show('reset', false); return; }
+    if (!session) { show('out', true); show('in', false); show('reset', false); fog(true); return; }
+    fog(false);
     var u = session.user, name = (u.user_metadata && (u.user_metadata.full_name || u.user_metadata.name)) || '';
     $('who-name').textContent = name || 'No name yet'; $('who-email').textContent = u.email || ''; $('nm').value = name;
     $('av').textContent = (name || u.email || '?').charAt(0).toUpperCase();
     show('out', false); show('reset', false); show('in', true);
     loadApps();
   }
-  sb.auth.onAuthStateChange(function (ev) { if (ev === 'PASSWORD_RECOVERY') { show('out', false); show('in', false); show('reset', true); } });
+  sb.auth.onAuthStateChange(function (ev) { if (ev === 'PASSWORD_RECOVERY') { fog(false); show('out', false); show('in', false); show('reset', true); } });
   sb.auth.getSession().then(function (r) {
     if (!$('reset').hidden) return;
     var n = nextUrl();
