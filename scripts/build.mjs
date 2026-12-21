@@ -50,9 +50,28 @@ const isHttps = (u) => { try { return new URL(u).protocol === 'https:'; } catch 
 const validDate = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(d + 'T00:00:00Z')) && new Date(d + 'T00:00:00Z').toISOString().slice(0, 10) === d;
 const str = (v, max) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
 
+/* One-time upgrade from the first kit: drop the stand-in logos it drew and show the three apps it hid.
+   Safe to run again: it only runs while assets/logos/.upgraded is missing. */
+const MARK = 'assets/logos/.upgraded';
+if (fs.existsSync(path.join(root, 'assets/logos')) && !fs.existsSync(path.join(root, MARK))) {
+  for (const f of ['anchor.svg', 'axon.svg', 'framelocal.svg', 'melomaniac.svg', 'neon-vault.svg', 'novel-studio.svg', 'tribridge-cyber.svg', 'fitpilot.png', 'tribridge-services.png']) {
+    fs.rmSync(path.join(root, 'assets/icons', f), { force: true });
+  }
+  for (const s of ['omni-aura', 'trinews', 'tricards']) {
+    const p = path.join(root, 'apps', s + '.json');
+    try {
+      const j = JSON.parse(fs.readFileSync(p, 'utf8'));
+      if (j.listed === false) { delete j.listed; fs.writeFileSync(p, JSON.stringify(j, null, 2) + '\n'); }
+    } catch { /* file missing or not json: nothing to change */ }
+  }
+  wr(MARK, 'Logos upgrade applied. Please keep this file.\n');
+}
+
 const files = fs.existsSync(path.join(root, 'apps')) ? fs.readdirSync(path.join(root, 'apps')).filter((f) => f.endsWith('.json')).sort() : [];
 const apps = [];
-const iconExts = ['png', 'webp', 'jpg', 'jpeg', 'svg']; // an uploaded picture wins over an svg
+const iconExts = ['png', 'webp', 'jpg', 'jpeg', 'svg']; // a picture wins over an svg
+const iconDirs = ['assets/icons', 'assets/logos'];      // your own logos first, then the built-in ones
+const findIcon = (slug) => { for (const ext of iconExts) for (const d of iconDirs) { const src = path.join(root, d, slug + '.' + ext); if (fs.existsSync(src)) return { src, file: slug + '.' + ext }; } return null; };
 fs.rmSync(path.join(root, 'docs/icons'), { recursive: true, force: true });
 fs.mkdirSync(path.join(root, 'docs/icons'), { recursive: true });
 
@@ -75,10 +94,8 @@ for (const f of files) {
   const tags = Array.isArray(m.tags) ? m.tags.map((t) => str(t, 24)).filter(Boolean).slice(0, 6) : [];
 
   let iconFile = '';
-  for (const ext of iconExts) {
-    const src = path.join(root, 'assets/icons', slug + '.' + ext);
-    if (fs.existsSync(src)) { iconFile = slug + '.' + ext; fs.copyFileSync(src, path.join(root, 'docs/icons', iconFile)); break; }
-  }
+  const found = findIcon(slug);
+  if (found) { iconFile = found.file; fs.copyFileSync(found.src, path.join(root, 'docs/icons', iconFile)); }
   if (!iconFile) { iconFile = slug + '.svg'; wr('docs/icons/' + iconFile, monogram(slug, name || slug)); }
 
   apps.push({

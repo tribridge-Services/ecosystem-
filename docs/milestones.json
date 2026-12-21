@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T23:18:11.685Z",
+ "generated": "2026-12-21T05:43:55.710Z",
  "milestones": [
   {
    "date": "2026-12-08",
@@ -50,6 +50,36 @@
    "icon": "https://tribridge-services.github.io/ecosystem-/icons/tribridge-cyber.png",
    "link": "https://xqivnmxdxkhgctpatbea.supabase.co/storage/v1/object/public/apks/f9ef5745-f443-420f-9f7e-fe65f302e2be/app-debug.apk?download=app-debug.apk",
    "portfolio": true
+  },
+  {
+   "date": "2026-11-14",
+   "slug": "trinews",
+   "title": "Trinews",
+   "kind": "News review tool",
+   "text": "A review queue where news stories are checked and edited before they are posted.",
+   "icon": "https://tribridge-services.github.io/ecosystem-/icons/trinews.png",
+   "link": "https://tribridge-services.github.io/ecosystem-/#trinews",
+   "portfolio": false
+  },
+  {
+   "date": "2026-11-12",
+   "slug": "omni-aura",
+   "title": "Omni-Aura",
+   "kind": "Personal assistant app",
+   "text": "A private AI life manager that tracks tasks, bills and shopping and drafts replies for approval.",
+   "icon": "https://tribridge-services.github.io/ecosystem-/icons/omni-aura.png",
+   "link": "https://tribridge-services.github.io/ecosystem-/#omni-aura",
+   "portfolio": false
+  },
+  {
+   "date": "2026-11-10",
+   "slug": "tricards",
+   "title": "Tricards",
+   "kind": "News poster cards",
+   "text": "Poster cards for Tri News stories.",
+   "icon": "https://tribridge-services.github.io/ecosystem-/icons/tricards.png",
+   "link": "https://tribridge-services.github.io/ecosystem-/#tricards",
+   "portfolio": false
   },
   {
    "date": "2026-11-07",
